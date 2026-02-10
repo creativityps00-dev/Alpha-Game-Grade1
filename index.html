@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لعبة الحروف الإنجليزية الذكية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* إزالة لون الضغط الافتراضي في الموبايل */
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            text-align: center;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #7f8c8d;
+            margin-top: 0;
+            font-size: 1rem;
+        }
+        .container {
+            display: grid;
+            /* تجاوب تلقائي: يُحدد عدد الأعمدة بناءً على مساحة الشاشة */
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 800px;
+        }
+        .letter-card {
+            background-color: white;
+            border: 3px solid #3498db;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            aspect-ratio: 1 / 1; /* الحفاظ على شكل المربع */
+        }
+        
+        /* تأثير عند اللمس في الموبايل */
+        .letter-card:active {
+            transform: scale(0.95);
+            background-color: #d6eaf8;
+        }
+
+        .letter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0;
+        }
+        .word {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin: 0;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 لعبة الحروف الإنجليزية 🚀</h1>
+    <p>اضغط على الحرف لتسمعه!</p>
+
+    <div class="container" id="gameBoard">
+        </div>
+
+    <script>
+        const alphabetData = [
+            { letter: 'A', word: 'Apple', sound: 'A' },
+            { letter: 'B', word: 'Ball', sound: 'B' },
+            { letter: 'C', word: 'Cat', sound: 'C' },
+            { letter: 'D', word: 'Dog', sound: 'D' },
+            { letter: 'E', word: 'Elephant', sound: 'E' },
+            { letter: 'F', word: 'Fish', sound: 'F' },
+            { letter: 'G', word: 'Giraffe', sound: 'G' },
+            { letter: 'H', word: 'Hat', sound: 'H' },
+            { letter: 'I', word: 'Ice', sound: 'I' },
+            { letter: 'J', word: 'Jet', sound: 'J' },
+            { letter: 'K', word: 'Kite', sound: 'K' },
+            { letter: 'L', word: 'Lion', sound: 'L' },
+            { letter: 'M', word: 'Moon', sound: 'M' },
+            { letter: 'N', word: 'Nose', sound: 'N' },
+            { letter: 'O', word: 'Owl', sound: 'O' },
+            { letter: 'P', word: 'Pen', sound: 'P' },
+            { letter: 'Q', word: 'Queen', sound: 'Q' },
+            { letter: 'R', word: 'Rat', sound: 'R' },
+            { letter: 'S', word: 'Sun', sound: 'S' },
+            { letter: 'T', word: 'Tree', sound: 'T' },
+            { letter: 'U', word: 'Up', sound: 'U' },
+            { letter: 'V', word: 'Van', sound: 'V' },
+            { letter: 'W', word: 'Web', sound: 'W' },
+            { letter: 'X', word: 'Box', sound: 'X' },
+            { letter: 'Y', word: 'Yo-yo', sound: 'Y' },
+            { letter: 'Z', word: 'Zoo', sound: 'Z' }
+        ];
+
+        const gameBoard = document.getElementById('gameBoard');
+
+        function speakLetter(letter, word) {
+            // إيقاف أي صوت سابق قبل البدء بنطق الحرف الجديد
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(`${letter} is for ${word}`);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        alphabetData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'letter-card';
+            
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'letter';
+            letterSpan.innerText = item.letter;
+            
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'word';
+            wordSpan.innerText = item.word;
+            
+            card.appendChild(letterSpan);
+            card.appendChild(wordSpan);
+            
+            // استخدام click للكمبيوتر و touch للأجهزة الذكية
+            card.addEventListener('click', () => speakLetter(item.letter, item.word));
+            
+            gameBoard.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>
